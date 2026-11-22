@@ -87,6 +87,11 @@ a { color: inherit; text-decoration: none; }
 .main-nav a[aria-current="page"]::after { content: ''; height: 3px; background: var(--orange); position: absolute; bottom: -30px; left: 0; right: 0; }
 .main-nav .short { display: none; }
 .main-nav .short::before { content: attr(data-short); }
+/* Labels stay on one line. The full page names need about 1,120 px of header; below that the short labels show,
+   and up to 1,240 px the items sit a little closer together. */
+.main-nav a { white-space: nowrap; }
+@media (min-width: 981px) and (max-width: 1240px) { .main-nav { gap: 16px; } }
+@media (max-width: 1120px) { .main-nav .long { display: none; } .main-nav .short { display: inline; } }
 .header-right { display: flex; align-items: center; gap: 10px; }
 .season-pill { border: 1px solid var(--line); padding: 10px 12px; font: 10px var(--font-mono); letter-spacing: .08em; color: #5F6B63; white-space: nowrap; }
 .avatar-mini { width: 36px; height: 36px; border-radius: 50%; background: var(--lime); display: grid; place-items: center; font: 12px var(--font-mono); border: 1px solid var(--ink); }
