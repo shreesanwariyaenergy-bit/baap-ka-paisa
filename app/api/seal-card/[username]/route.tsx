@@ -58,7 +58,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ usernam
         {/* The finalised logo; the old orange B-rupee mark and the typed name are gone. */}
         <div style={{ display: 'flex', alignItems: 'center', gap: 36 }}>
           <img src={logo.src} width={logo.width} height={logo.height} alt="" />
-          <div style={{ ...label, fontSize: 24, color: '#78847A' }}>The status register</div>
+          <div style={{ ...label, fontSize: 24, color: '#78847A' }}>Who owns the throne?</div>
         </div>
         <div style={{ ...label, color: '#24584C', marginTop: 72, alignItems: 'center', gap: 20 }}><div style={{ width: 64, height: 5, background: C.orange }} />The Seal / permanent identity</div>
         <div style={{ flex: 1, marginTop: 40, background: C.forest, color: C.white, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: 64 }}>

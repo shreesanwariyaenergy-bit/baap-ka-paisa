@@ -19,7 +19,7 @@ The logo's own forest-green lettering is kept exactly as supplied.
 | `public/brand/baap-ka-paisa-logo-{240,480}.webp`, `-480.png` | Web sizes of the cut-out (header, footer, Bill, share images). |
 | `public/brand/baap-ka-paisa-logo-cream*.{png,webp}` | Cream lettering, same alpha (same geometry), for dark surfaces such as The Seal. |
 | `public/brand/icon-{192,512}.png`, `icon-maskable-512.png` | App / PWA icons: complete logo on paper; the maskable icon keeps it inside the 80% safe area. |
-| `public/favicon.ico` (16, 24, 32, 48, 64), `public/brand/favicon-{48,96}.png`, `public/brand/apple-touch-icon.png` (180) | Browser, search and home-screen icons: the whole logo, at stable addresses. |
+| `public/favicon.ico` (16, 32, 48), `public/brand/favicon-{48,96}.png`, `public/brand/apple-touch-icon.png` (180) | Browser, search and home-screen icons: the whole logo, at stable addresses. |
 | `assets/brand/baap-ka-paisa-logo-480.png` | Copy of the 480 px cut-out read by the share-image routes (bundled with server functions, like `assets/fonts`). |
 
 ### How the cut-out was made
@@ -44,8 +44,8 @@ supplied file fall to zero opacity and do not appear in any derivative.
    sufficient for the website; print, signage and very large displays need a professionally drawn vector master
    (SVG/PDF) of the exact approved lettering. No automatic tracing has been done, to avoid altering the letters.
 2. **Favicon decision (final).** Every icon uses the whole logo, as on the website; no simplified mark, monogram,
-   crown or single letter. Browser and search favicons (16, 24, 32, 48, 64 px in `/favicon.ico`; 48 and 96 px PNGs)
+   crown or single letter. Browser and search favicons (16, 32 and 48 px in `/favicon.ico`, so its largest image is a multiple of 48 px as Google requires; 48 and 96 px PNGs)
    are reduced from the full-resolution artwork, centred with a clear 1 px border on every side so no letter touches
-   the edge or is cut (logo height 87.5% at 16 px, 89.5% at 24, 92.5% at 32, then 96–98%), and sharpened so the
-   strokes stay as dark as the artwork's (stronger at 16 and 24 px, where downscaling softens most); home-screen icons (180, 192, 512 px) keep a margin for rounded corners. At 16 px the three lines are
+   the edge or is cut (logo height 87.5% at 16 px, 92.5% at 32, then 96–98%), and sharpened so the
+   strokes stay as dark as the artwork's (stronger at 16 px, where downscaling softens most); home-screen icons (180, 192, 512 px) keep a margin for rounded corners. At 16 px the three lines are
    necessarily small; that is accepted. An SVG favicon depends on task 1.

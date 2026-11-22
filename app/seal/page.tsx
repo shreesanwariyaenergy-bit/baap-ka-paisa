@@ -13,8 +13,8 @@ import { groupAchievements } from '@/lib/achievements';
 import { strongestClaim } from '@/lib/claim';
 import { Crown, PastChampionMark } from '@/components/Crown';
 
-const SEO_TITLE = 'The Seal: Your Permanent Member Identity';
-const SEO_DESCRIPTION = "The Seal is your permanent member identity on BAAP KA PAISA. The number stays forever, your rank moves every season, and every crown you take is kept.";
+const SEO_TITLE = 'The Seal – Your Permanent Identity';
+const SEO_DESCRIPTION = 'Discover The Seal, your permanent BAAP KA PAISA identity. Your member number and achievements stay with you while your rankings change each season.';
 
 export const metadata: Metadata = pageMetadata({ title: SEO_TITLE, path: '/seal', description: SEO_DESCRIPTION });
 
@@ -27,8 +27,8 @@ export default async function SealPage() {
     <>
     <JsonLd data={pageJsonLd({ name: 'The Seal', path: '/seal', description: SEO_DESCRIPTION })} />
     <section className="page-intro">
-      <div><div className="eyebrow">Permanent member identity / 04</div><h1>The Seal.<br />Your status.</h1></div>
-      <p>Your permanent member identity on the register. It is a membership credential, not an official identity document.</p>
+      <div><div className="eyebrow">Permanent member identity / 04</div><h1>The Seal.<br />Your identity.<br />Your record.</h1></div>
+      <p>Your permanent member identity on BAAP KA PAISA. It is a membership credential, not an official identity document.</p>
     </section>
     </>
   );
@@ -48,11 +48,14 @@ export default async function SealPage() {
           <div>
             <h3>Your Seal is waiting.</h3>
             <dl className="seal-facts">
-              <div><dt>The number</dt><dd>A permanent member ID, issued the moment you create your profile. It never changes.</dd></div>
-              <div><dt>Every season</dt><dd>Your rank on the locality, city, state and India boards moves, and starts again when the season resets.</dd></div>
-              <div><dt>Forever</dt><dd>Every crown and achievement you earn stays on your Seal.</dd></div>
+              <div><dt>Your number</dt><dd>A permanent member ID, issued the moment you create your profile. It never changes, whatever happens to your rank.</dd></div>
+              <div><dt>Your boards</dt><dd>Your current-season rank on your locality, city, state and India boards. Ranks move through the season and start again when a new season begins.</dd></div>
+              <div><dt>Your season record</dt><dd>Where you finished in your city in every past season stays on the back of your Seal.</dd></div>
+              <div><dt>Your achievements</dt><dd>Crowns and badges such as Founding 500, Pioneer, Season Crown and Untouchable are awarded automatically and stay on your Seal for good.</dd></div>
+              <div><dt>Share it</dt><dd>Share your Seal as a story image for Instagram, Snapchat or WhatsApp, or send a link to your public profile. The image shows only what your public profile shows, so Mystery Mode keeps your name and member number hidden.</dd></div>
             </dl>
             <div className="hero-cta"><Link className="btn" href="/join">Create your profile <span className="arrow" aria-hidden="true">↗</span></Link><Link className="btn light" href="/signin">Sign in</Link></div>
+            <p style={{ display: 'flex', flexWrap: 'wrap', gap: '6px 22px', margin: '20px 0 0' }}><Link className="textlink" href="/how-it-works">How It Works ↗</Link><Link className="textlink" href="/board">The Board ↗</Link><Link className="textlink" href="/archive">Archive ↗</Link></p>
           </div>
         </div>
       </>

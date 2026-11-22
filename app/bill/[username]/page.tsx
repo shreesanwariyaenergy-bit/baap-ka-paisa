@@ -47,7 +47,7 @@ export default async function BillPage({ params }: { params: Promise<{ username:
       </div>
       <article className="bill" data-testid="bill">
         <header>
-          <BrandLogo height={96} className="bill-logo" /><span>THE STATUS REGISTER</span>
+          <BrandLogo height={96} className="bill-logo" /><span>WHO OWNS THE THRONE?</span>
           <span>{city.name.toUpperCase()} · {STATES[city.state].toUpperCase()}</span>
           <hr /><div className="bill-row"><span>BILL NO.</span><span>{m.masked ? 'WITHHELD' : memberNo(m.memberNo)}</span></div>
           <div className="bill-row"><span>ISSUED TO</span><span data-testid="bill-name">{name.toUpperCase()}</span></div>

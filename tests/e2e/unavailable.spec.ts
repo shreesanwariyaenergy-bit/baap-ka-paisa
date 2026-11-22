@@ -96,3 +96,32 @@ test('Before Season 1: cities say when they open, India is one section, history 
   await expect(page.locator('main')).toContainText('not an official identity document');
 });
 
+
+// Search structure: the six main public pages are linked by their own names from the homepage, the header and the
+// footer, and The Seal explains itself in server-rendered text (what Google reads).
+test('the six main pages are linked by name from the homepage, header and footer', async ({ page }) => {
+  await page.goto('/');
+  const names: [string, string][] = [['/board', 'The Board'], ['/cities', 'Cities'], ['/gazette', 'The Gazette'], ['/seal', 'The Seal'], ['/india', 'India'], ['/how-it-works', 'How It Works']];
+  const explore = page.getByRole('navigation', { name: 'Explore BAAP KA PAISA' });
+  for (const [href, name] of names) {
+    await expect(explore.locator(`a[href="${href}"] b`)).toHaveText(name);
+    await expect(page.getByTestId('footer-group-explore').locator(`a[href="${href}"]`)).toHaveText(name);
+  }
+  // Header: each link's HTML text is exactly the page name; the shorter phone label is drawn by CSS.
+  const header = await page.locator('nav.main-nav a').evaluateAll((as) => as.map((a) => [a.getAttribute('href'), a.textContent]));
+  expect(header).toEqual([['/', 'The Scene'], ['/board', 'The Board'], ['/gazette', 'The Gazette'], ['/cities', 'Cities'], ['/india', 'India'], ['/seal', 'The Seal']]);
+  await expect(page.locator('a.how-more')).toHaveText('How It Works, in full ↗');
+  // Secondary pages stay reachable from every page.
+  for (const href of ['/throne', '/archive', '/closing', '/simulator', '/rank-up']) await expect(page.getByTestId('footer-group-competition').locator(`a[href="${href}"]`)).toHaveCount(1);
+});
+
+test('The Seal explains the permanent identity in server-rendered text, with no member data', async ({ page, request }) => {
+  const html = await (await request.get('/seal')).text();
+  expect(html).toContain('<title>The Seal – Your Permanent Identity | BAAP KA PAISA</title>');
+  expect(html).toContain('<link rel="canonical" href="https://baapkapaisa.com/seal"/>');
+  for (const t of ['Your number', 'Your boards', 'Your season record', 'Your achievements', 'Share it', 'Mystery Mode keeps your name and member number hidden']) expect(html).toContain(t);
+  await page.goto('/seal');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(/The Seal\.\s*Your identity\.\s*Your record\./);
+  await expect(page.locator('main')).not.toContainText(/status register|Member no\. \d/i);
+  for (const href of ['/how-it-works', '/board', '/archive', '/join']) await expect(page.getByTestId('seal-signed-out').locator(`a[href="${href}"]`)).toHaveCount(1);
+});

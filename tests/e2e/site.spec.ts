@@ -1,12 +1,12 @@
 import { expect, test, type Page } from '@playwright/test';
 
 const PAGES = [
-  { path: '/', heading: /who owns/i, nav: 'The scene' },
-  { path: '/board', heading: /the board/i, nav: 'The board' },
+  { path: '/', heading: /who owns/i, nav: 'The Scene' },
+  { path: '/board', heading: /the board/i, nav: 'The Board' },
   { path: '/cities', heading: /find your/i, nav: 'Cities' },
   { path: '/india', heading: /big country/i, nav: 'India' },
   { path: '/seal', heading: /the seal/i, nav: 'The Seal' },
-  { path: '/gazette', heading: /gazette/i, nav: 'Gazette' },
+  { path: '/gazette', heading: /gazette/i, nav: 'The Gazette' },
 ];
 
 async function dismissCrownMoment(page: Page) {

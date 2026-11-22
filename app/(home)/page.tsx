@@ -100,13 +100,13 @@ export default async function ScenePage({ searchParams }: { searchParams: Promis
           <p className="hero-note">Free to join · 18+ · no prizes, no cash-outs, just the record</p>
         </div>
         <aside className="how-card" aria-label="How it works">
-          <h2>How the register works</h2>
+          <h2>How it works</h2>
           <ol>
             <li><div><b>Claim your territory</b><span>Create a profile, pick your city and locality, get a permanent member ID.</span></div></li>
             <li><div><b>Take a rank</b><span>One entry places you on four boards at once: locality, city, state, India.</span></div></li>
             <li><div><b>Hold it or lose it</b><span>Anyone can pass you. Boards reset monthly; your record stays forever.</span></div></li>
           </ol>
-          <Link className="how-more" href="/how-it-works">How the register works, in full ↗</Link>
+          <Link className="how-more" href="/how-it-works">How It Works, in full ↗</Link>
         </aside>
       </section>
       {open && season.endsAt.getTime() - ds.now().getTime() < 86_400_000 && (
@@ -210,7 +210,8 @@ export default async function ScenePage({ searchParams }: { searchParams: Promis
       </Suspense>
       <Link className="btn explore-cities" href="/cities" data-testid="explore-cities">Explore all {CITIES.length} cities <span className="arrow">→</span></Link>
 
-      <div className="section-head"><div><p>The Seal</p><h2>Your permanent identity</h2></div></div>
+      <div className="section-head"><div><p>The Seal</p><h2>Your permanent identity</h2></div>
+        <Link className="textlink" href="/seal">Open The Seal ↗</Link></div>
       <div className="seal-intro">
         <div className="member-preview" aria-hidden="true">
           <small>BAAP KA PAISA · The Seal</small>
@@ -254,9 +255,27 @@ export default async function ScenePage({ searchParams }: { searchParams: Promis
           </>
         )}
       </div>
+
+      {/* The six main public pages, each linked by its own name (same tiles as the featured cities). */}
+      <nav aria-label="Explore BAAP KA PAISA" data-testid="home-explore">
+        <div className="section-head"><div><p>Explore</p><h2>Everything on BAAP KA PAISA</h2></div></div>
+        <div className="terr-grid">
+          {EXPLORE.map((e) => <Link className="terr" key={e.href} href={e.href}><small>{e.kicker}</small><b>{e.name}</b><span>{e.line}</span></Link>)}
+        </div>
+      </nav>
     </>
   );
 }
+
+const STATE_COUNT = new Set(CITIES.map((c) => c.state)).size;
+const EXPLORE = [
+  { href: '/board', kicker: 'Rankings', name: 'The Board', line: 'Locality, city, state and India' },
+  { href: '/cities', kicker: 'Territories', name: 'Cities', line: `${CITIES.length} cities in ${STATE_COUNT} states and UTs` },
+  { href: '/gazette', kicker: 'Throne news', name: 'The Gazette', line: 'Who holds every city' },
+  { href: '/seal', kicker: 'Identity', name: 'The Seal', line: 'Your number and your record' },
+  { href: '/india', kicker: 'National table', name: 'India', line: 'How the cities compare' },
+  { href: '/how-it-works', kicker: 'The rules', name: 'How It Works', line: 'Seasons, ranks and the throne' },
+];
 
 // ---- Sections fed by the city summaries, streamed so the rest of the page does not wait for them ----
 type EditionInput = Omit<Parameters<typeof buildEdition>[0], 'cities'>;

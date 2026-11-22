@@ -4,10 +4,12 @@ import { usePathname, useRouter } from 'next/navigation';
 import { useEffect } from 'react';
 import { PrefetchKind } from 'next/dist/client/components/router-reducer/router-reducer-types';
 
+// Each link's text is the page's own name. The shorter phone label is drawn by CSS (attr(data-short)), so the
+// HTML anchor text read by search engines is just the page name, not both labels run together.
 const ITEMS = [
-  { href: '/', long: 'The scene', short: 'Scene' },
-  { href: '/board', long: 'The board', short: 'Board' },
-  { href: '/gazette', long: 'Gazette', short: 'Gazette' },
+  { href: '/', long: 'The Scene', short: 'Scene' },
+  { href: '/board', long: 'The Board', short: 'Board' },
+  { href: '/gazette', long: 'The Gazette', short: 'Gazette' },
   { href: '/cities', long: 'Cities', short: 'Cities' },
   { href: '/india', long: 'India', short: 'India' },
   { href: '/seal', long: 'The Seal', short: 'Seal' },
@@ -33,7 +35,7 @@ export function MainNav() {
         const active = i.href === '/' ? path === '/' : path.startsWith(i.href);
         return (
           <Link key={i.href} href={i.href} prefetch aria-current={active ? 'page' : undefined}>
-            <span className="long">{i.long}</span><span className="short">{i.short}</span>
+            <span className="long">{i.long}</span><span className="short" data-short={i.short} />
           </Link>
         );
       })}
